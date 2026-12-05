@@ -41,6 +41,7 @@ objects:
   - legalserver_pro_bono_assignments: DAList.using(object=Individual, there_are_any=False, auto_gather=False, complete_attribute='complete')
   - legalserver_current_user: Individual
 ---
+id: legalserver_site_and_case
 question: LegalServer Site and Case
 fields:
   - What is the LegalServer Case UUID?: legalserver_matter_uuid
@@ -56,12 +57,14 @@ code: |
     legalserver_site_type_list.append('Test')
     legalserver_site_type_list.append('Dev')
 ---
+id: legalserver_current_user
 question: LegalServer Current User
 fields:
   - What is the LegalServer Current User UUID?: legalserver_current_user_uuid
 comment: |
   default: c285b062-4c39-4a50-9c49-e516a91e7556
 ---
+id: data
 question: |
   Data
 subquestion: |
@@ -105,6 +108,7 @@ code: |
   else:
     check_legalserver_token_exists = True
 ---
+id: legalserver_data_error
 question: |
   LegalServer Data Error
 subquestion: |

@@ -48,9 +48,12 @@ code: |
   collect_documents
   final_documents
 ---
+id: ready_to_download
 question: |
   Are you ready to download the documents?
-yesno: ready_to_download
+fields:
+  - no label: ready_to_download
+    datatype: yesnoradio
 ---
 code: |
   file_count = 0
@@ -95,6 +98,7 @@ code: |
   collect_documents
   file_list.gathered = True
 ---
+id: final_documents
 question: |
   Final Documents
 subquestion: |

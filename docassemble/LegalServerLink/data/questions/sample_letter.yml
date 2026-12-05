@@ -239,6 +239,7 @@ fields:
 id: address
 ---
 generic object: DACatchAll
+id: catchall_default
 question: |
   What is ${ x.object_name() }?
 fields:
@@ -249,6 +250,7 @@ validation code: |
 if: |
   x.context == 'float' or (x.context == 'add' and isinstance(x.operand, float))
 generic object: DACatchAll
+id: catchall_currency
 question: |
   How much is ${ x.object_name() }?
 fields:
@@ -260,6 +262,7 @@ validation code: |
 if: |
   x.context == 'int' or (x.context == 'add' and isinstance(x.operand, int))
 generic object: DACatchAll
+id: catchall_integer
 question: |
   How much is ${ x.object_name() }?
 fields:
@@ -271,6 +274,7 @@ validation code: |
 if: |
   x.context == 'str' and x.instanceName.lower() == 'signature'
 generic object: DACatchAll
+id: catchall_signature
 question: |
   Sign your name
 signature: x.value
@@ -280,6 +284,7 @@ validation code: |
 if: |
   "time" in x.instanceName.lower()
 generic object: DACatchAll
+id: catchall_time
 question: |
   What time is ${ x.object_name() }?
 fields:
@@ -291,6 +296,7 @@ validation code: |
 if: |
   "date" in x.instanceName.lower()
 generic object: DACatchAll
+id: catchall_date
 question: |
   What date is ${ x.object_name() }?
 fields:
