@@ -41,11 +41,112 @@ Format:
 ### Security
 - 
 -->
+## [1.2.7]
+
+### Added
+
+* Support for the `appointments`, `eye_color`, `weight`,
+`hair_color`, `birth_state` parameters on the Get Matter request.
+
+## [1.2.6]
+
+### Added
+
+* Support for the `prefix`, `home_phone_safe`, `mobile_phone_safe`,
+`other_phone_safe`, `work_phone_safe`, `fax_phone_safe`, `pronouns`,
+`safe_address` parameters on the Get Matter request.
+
+### Fixed
+
+* Mapping of `client.mobile_number` and `client.work_phone` so that one didn't
+overwrite the other.
+* Mapping of `client.fax_phone` and `client.other_phone` so that one didn't
+overwrite the other.
+* Mapping of `client.mobile_number_note` and `client.work_phone_note` so that
+one didn't overwrite the other.
+* Mapping of `client.fax_phone_note` and `client.other_phone_note` so that one
+didn't overwrite the other.
+
+## [1.2.5]
+
+### Added
+
+* Support for the `rejection_reason` parameter on the Get Matter request.
+
+## [1.2.4]
+
+### Added
+
+* Support for the `case_type` parameter on the Get Matter request.
+
+## [1.2.3]
+
+### Added
+
+* Support added for the `custom_results` parameter. This required moving many
+fields behind a check to make sure they are not `None`. If there are minimum
+required fields that are erroring, defaults can be added in the future.
+* Added support for the User `supervisors` and `supervisees` parameters.
+
+## [1.2.2]
+
+### Added
+
+* Support for new `online_intake_payload` parameter.
+
+### Changed
+
+* Added some type checking and not null checking to prevent potential errors.
+* Changed how First/Latest Pro Bono Attorneys are selected to prevent bad
+potential data errors.
+
+### Fixed
+
+* Corrected type around user field population for `race` and `gender`.
+* Fixed bug in Client Address Census Tract.
+* Fixed bug in Client Military Status field.
+* Added default Client Street Address of "Unknown Street Address" if the
+LegalServer Street Address field is None but other address fields are populated.
+* Added handling for `number_of_children`
+
+## [1.2.1]
+
+### Added
+
+* `sample_file_download` interview that will download all of the files from a
+LegalServer case as a zip file.
+* `get_document` function to download a document from LegalServer to Docassemble.
+
+### Changed
+
+* Clarified documentation regarding the `interview` list provided from
+Docassemble to LegalServer.
+* Added string defaults for document DAObject items retrieved via
+`populate_documents`
+
+## [1.2.0]
+
+### Added
+
+* Additional Test for unhandled fields.
+* New Matter, Service, and Charge parameters.
+* Refactored Event, Task, User population functions.
+
+### Changed
+
+* Organizations and Adverse Parties will now use a `Name` object when
+representing an organization.
+
+### Fixed
+
+* Removed `Content-Type` header for GET requests to LegalServer.
+* Better handling of empty lists for custom fields.
+
 ## [1.1.2]
 
 ### Added
 
-* Recent new matter parameters. 
+* Recent new matter parameters.
 
 ### Changed
 
@@ -95,7 +196,8 @@ Format:
 ### Fixed
 
 * Additional Names now populate properly.
-* Fixed the keys for the Non-Adverse Party fields and adjusted the populate function.
+* Fixed the keys for the Non-Adverse Party fields and adjusted the populate
+function.
 * Fixed the keys for the Services fields.
 * Fixed the keys for the Adverse Party fields and adjusted the populate function.
 * Fixed the keys for the Events fields and adjusted the populate function.
